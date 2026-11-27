@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praxis Trace: Serial Frame Inspector</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Must be served over http (python3 -m http.server). ES modules don't load on file:// -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Owner: Developer 2. Landmarks below are the agreed skeleton. Fill in the controls. -->
+  <header class="topbar" id="topbar">
+    <img src="assets/logo.svg" alt="" width="28" height="28">
+    <h1>Praxis Trace</h1>
+    <!-- TODO(dev2): sample picker, profile controls -->
+  </header>
+
+  <div class="workspace">
+    <aside class="panel panel--config" id="config-panel" aria-label="Input and parsing config">
+      <!-- TODO(dev2): mode select, delimiter options, expected length, spike threshold,
+           textarea#raw-input, input[type=file]#file-input (.txt,.log), notices -->
+    </aside>
+
+    <main class="panel panel--timeline" id="timeline-panel" aria-label="Frame timeline">
+      <section id="metrics" aria-label="Summary metrics"><!-- TODO(dev2) --></section>
+      <section id="filters" aria-label="Filter and search"><!-- TODO(dev2) --></section>
+      <ol id="frame-list" class="frame-list"><!-- rendered by ui.renderTimeline --></ol>
+    </main>
+
+    <aside class="panel panel--inspector" id="inspector-panel" aria-label="Byte inspector">
+      <!-- rendered by ui.renderInspector -->
+    </aside>
+  </div>
+</body>
+</html>

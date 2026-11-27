@@ -1,0 +1,39 @@
+/* Design tokens. Owner: Developer 2. Use tokens everywhere, never raw hex values in other files. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-bg: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-raised: #1f2630;
+  --color-border: #30363d;
+
+  /* Text */
+  --color-text: #e6edf3;
+  --color-text-muted: #8b949e;
+
+  /* Accent & status (WCAG AA on --color-surface; always pair with a text label) */
+  --color-accent: #58a6ff;
+  --color-ok: #3fb950;
+  --color-warning: #d29922;
+  --color-error: #f85149;
+  --color-selected: rgba(88, 166, 255, 0.15);
+
+  /* Typography */
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+
+  /* Spacing (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  --radius: 6px;
+  --topbar-height: 52px;
+}

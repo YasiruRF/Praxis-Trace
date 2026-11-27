@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Protected files unchanged
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'YasiruRF'
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only "origin/$BASE...HEAD" -- tests/acceptance .github AGENTS.md CLAUDE.md package.json)
+          if [ -n "$changed" ]; then
+            echo "::error::This PR changes protected files (see AGENTS.md). Revert them or ask the maintainer:"
+            echo "$changed"
+            exit 1
+          fi
+
+      - name: JS syntax check
+        run: for f in js/*.js; do node --check "$f"; done
+
+      - name: Unit tests (yours)
+        run: npm run test:unit
+
+  acceptance:
+    name: acceptance (progress)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run acceptance suite
+        id: run
+        run: |
+          set +e
+          npm run -s test:acceptance > tap.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          true
+
+      - name: PR overview comment
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.base_ref }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          pass=$(grep -m1 '^# pass' tap.txt | awk '{print $3}')
+          total=$(grep -m1 '^# tests' tap.txt | awk '{print $3}')
+          {
+            echo "## 🤖 Automated PR overview"
+            echo
+            echo "**Acceptance suite:** ${pass:-0} / ${total:-?} passing"
+            echo
+            echo "<details><summary>Failing acceptance tests</summary>"
+            echo
+            echo '```'
+            grep '^not ok' tap.txt | sed 's/^not ok [0-9]* - //' | head -50
+            echo '```'
+            echo "</details>"
+            echo
+            echo "### Files changed"
+            echo '```'
+            git diff --stat "origin/$BASE...HEAD" | tail -40
+            echo '```'
+            echo
+            echo "### Commits"
+            echo '```'
+            git log --oneline "origin/$BASE..HEAD" | head -40
+            echo '```'
+          } > comment.md
+          gh pr comment "$PR" --edit-last --body-file comment.md 2>/dev/null || gh pr comment "$PR" --body-file comment.md
+
+      - name: Report result
+        run: |
+          grep -E '^# (tests|pass|fail)' tap.txt
+          exit ${{ steps.run.outputs.code }}

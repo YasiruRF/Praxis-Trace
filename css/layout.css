@@ -1,0 +1,12 @@
+/* Workspace grid. Owner: Developer 2.
+   Desktop: config | timeline | inspector. Narrow screens: stack vertically. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+/* TODO(dev2): .topbar, .workspace grid, .panel scroll areas, responsive breakpoint */

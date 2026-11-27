@@ -1,0 +1,8 @@
+# Changes to these paths need the maintainer's approval before merge.
+/tests/acceptance/            @YasiruRF
+/.github/                     @YasiruRF
+/AGENTS.md                    @YasiruRF
+/CLAUDE.md                    @YasiruRF
+/package.json                 @YasiruRF
+/LICENSE                      @YasiruRF
+/docs/03-frame-contract.md    @YasiruRF
